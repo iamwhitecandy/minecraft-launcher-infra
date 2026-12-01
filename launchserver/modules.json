@@ -1,0 +1,7 @@
+{
+  "loadModules": [],
+  "loadLauncherModules": [
+    "JavaRuntime_lmodule",
+    "LauncherGuard_lmodule"
+  ]
+}

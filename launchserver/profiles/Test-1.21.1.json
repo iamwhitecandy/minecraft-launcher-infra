@@ -1,0 +1,93 @@
+{
+  "title": "Dev Server",
+  "uuid": "f8c37d8e-8e9b-4d39-a9f7-23456789abcd",
+  "version": "1.21.1",
+  "info": "Testing Server",
+  "dir": "Test-1.21.1",
+  "sortIndex": 1,
+  "assetIndex": "17",
+  "assetDir": "assets17",
+  "update": [
+    "Test-1.21.1",
+    "guard"
+  ],
+  "updateVerify": [
+    "libraries",
+    "natives",
+    "mods",
+    "minecraft.jar",
+    "resourcepacks"
+  ],
+  "updateExclusions": [
+    "logs",
+    "saves",
+    "screenshots",
+    "crash-reports",
+    "optionsshaders.txt"
+  ],
+  "updateShared": [],
+  "updateOptional": [],
+  "jvmArgs": [
+    "-XX:+UseG1GC",
+    "-XX:+ParallelRefProcEnabled",
+    "-XX:MaxGCPauseMillis=200",
+    "-XX:+UnlockExperimentalVMOptions",
+    "-XX:+DisableExplicitGC",
+    "-XX:+AlwaysPreTouch",
+    "-XX:G1NewSizePercent=30",
+    "-XX:G1MaxNewSizePercent=40",
+    "-XX:G1ReservePercent=20",
+    "-XX:G1HeapRegionSize=32M",
+    "-Djava.net.preferIPv4Stack=true",
+    "-Dfile.encoding=UTF-8",
+    "--add-opens",
+    "java.base/java.lang=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.lang.invoke=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.lang.reflect=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.io=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.net=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.nio=ALL-UNNAMED",
+    "--add-opens",
+    "java.base/java.util=ALL-UNNAMED",
+    "--add-opens",
+    "java.desktop/sun.awt=ALL-UNNAMED",
+    "--add-opens",
+    "java.desktop/sun.font=ALL-UNNAMED"
+  ],
+  "classPath": [
+    "libraries",
+    "minecraft.jar"
+  ],
+  "altClassPath": [],
+  "clientArgs": [],
+  "compatClasses": [],
+  "mainClass": "net.fabricmc.loader.impl.launch.knot.KnotClient",
+  "recommendJavaVersion": 21,
+  "minJavaVersion": 21,
+  "maxJavaVersion": 999,
+  "warnJavaVersion": 0,
+  "whitelist": [],
+  "classLoaderConfig": "SYSTEM_ARGS",
+  "settings": {
+    "ram": 4096,
+    "autoEnter": false,
+    "fullScreen": false
+  },
+  "servers": [
+    {
+      "name": "Dev Server",
+      "serverAddress": "play.your-domain.example.com",
+      "serverPort": 25565,
+      "isDefault": true,
+      "enablePing": true,
+      "socketPingTitle": "Dev Server"
+    }
+  ],
+  "flags": [],
+  "limited": true
+}

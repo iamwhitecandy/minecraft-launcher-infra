@@ -1,0 +1,66 @@
+CREATE DATABASE IF NOT EXISTS `gravit` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `gravit`;
+
+CREATE USER IF NOT EXISTS 'gravit'@'localhost' IDENTIFIED BY 'CHANGE_ME_DB_PASSWORD';
+CREATE USER IF NOT EXISTS 'gravit'@'127.0.0.1' IDENTIFIED BY 'CHANGE_ME_DB_PASSWORD';
+CREATE USER IF NOT EXISTS 'gravit'@'%' IDENTIFIED BY 'CHANGE_ME_DB_PASSWORD';
+
+ALTER USER 'gravit'@'localhost' IDENTIFIED BY 'CHANGE_ME_DB_PASSWORD';
+ALTER USER 'gravit'@'127.0.0.1' IDENTIFIED BY 'CHANGE_ME_DB_PASSWORD';
+ALTER USER 'gravit'@'%' IDENTIFIED BY 'CHANGE_ME_DB_PASSWORD';
+
+GRANT ALL PRIVILEGES ON `gravit`.* TO 'gravit'@'localhost';
+GRANT ALL PRIVILEGES ON `gravit`.* TO 'gravit'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON `gravit`.* TO 'gravit'@'%';
+FLUSH PRIVILEGES;
+
+CREATE TABLE IF NOT EXISTS `users` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `username` VARCHAR(64) NOT NULL UNIQUE,
+    `password` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) DEFAULT NULL,
+    `uuid` VARCHAR(36) NOT NULL UNIQUE,
+    `accessToken` VARCHAR(255) DEFAULT NULL,
+    `serverID` VARCHAR(255) DEFAULT NULL,
+    `skin_model` VARCHAR(16) DEFAULT 'classic',
+    `hwidId` INT DEFAULT NULL,
+    `balance` INT NOT NULL DEFAULT 0,
+    `telegram_id` BIGINT DEFAULT NULL UNIQUE,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `donate_transactions` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `username` VARCHAR(64) NOT NULL,
+    `amount` INT NOT NULL,
+    `stars_amount` INT NOT NULL,
+    `telegram_payment_id` VARCHAR(128) NOT NULL UNIQUE,
+    `telegram_id` BIGINT NOT NULL,
+    `status` VARCHAR(32) NOT NULL DEFAULT 'COMPLETED',
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX `idx_username` (`username`),
+    INDEX `idx_telegram_id` (`telegram_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `user_permissions` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `uuid` VARCHAR(64) NOT NULL,
+    `permission` VARCHAR(255) NOT NULL,
+    INDEX `idx_uuid` (`uuid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `hwids` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `publickey` VARCHAR(1024) DEFAULT NULL,
+    `hwid` VARCHAR(255) DEFAULT NULL,
+    `banned` TINYINT(1) DEFAULT 0,
+    INDEX `idx_hwid` (`hwid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `hwidLog` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `userId` INT DEFAULT NULL,
+    `hwidId` INT DEFAULT NULL,
+    `ip` VARCHAR(45) DEFAULT NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

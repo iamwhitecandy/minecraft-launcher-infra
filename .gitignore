@@ -1,0 +1,46 @@
+# Local runtimes and DBMS
+mariadb/
+mariadb*/
+mariadb*.zip
+.jdk/
+
+# Compiled binaries and archives
+*.exe
+*.jar
+*.dll
+*.zip
+*.tar.gz
+
+# Secrets, keys, and environment
+.env
+.keys/
+launchserver/.keys/
+launchserver/ecdsa_keys/
+launchserver/rsa_keys/
+launchserver/build-secrets.json
+launchserver/proguard/
+
+# LaunchServer runtime artifacts and updates
+launchserver/lib/
+launchserver/modules/
+launchserver/updates/
+launchserver/.updates-cache/
+launchserver/control-file
+launchserver/control-file*
+launchserver/null
+launchserver/logs/
+launchserver/build/
+**/remappedJars/
+**/.fabric/
+
+# Logs, dumps, and temp files
+*.log
+*.err
+*.pdb
+*.tmp
+db_backups/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

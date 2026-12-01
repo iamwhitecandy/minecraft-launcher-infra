@@ -1,0 +1,109 @@
+/*-- Р Р€Р Р†Р ВµР Т‘Р С•Р СР В»Р ВµР Р…Р С‘РЎРЏ --*/
+.notification {
+    -fx-padding: 10px;
+    -fx-background-color: -fx-colors-base;
+    -fx-background-radius: 10px 0px 0px 10px;
+    -fx-effect: -fx-effect-dropshadow;
+}
+.notification HBox VBox {
+    -fx-padding: 0px 10px 0px 10px;
+    -fx-spacing: 5;
+}
+#notificationHeading {
+    -fx-fill: -fx-colors-text;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+#notificationText {
+    -fx-text-fill: -fx-colors-text;
+    -fx-font-size: 10px;
+}
+/*-- Р вЂР В»Р С•Р С” РЎРѓР ВµРЎР‚Р Р†Р ВµРЎР‚Р В° --*/
+.serverButtons {
+    -fx-background-color: -fx-glass;
+    -fx-background-radius: 20px;
+}
+#serverButton {
+    -fx-background-radius: 20px;
+    -fx-cursor: hand;
+    -fx-background-color: -fx-glass;
+}
+#serverButton:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.15), 15, 0, 0, 0);
+}
+#serverButtonSelected,
+#serverButtonPressed {
+    -fx-background-color: -fx-violet-hover2;
+}
+/*-- Р ВР Р…РЎвЂћР С•РЎР‚Р СР В°РЎвЂ Р С‘РЎРЏ Р С• РЎРѓР ВµРЎР‚Р Р†Р ВµРЎР‚Р Вµ --*/
+
+#nameServer:hover {
+    -fx-text-fill: -fx-colors-text-hover;
+}
+
+/*-- Р ВР Р…Р Т‘Р С‘Р С”Р В°РЎвЂљР С•РЎР‚ Р С•Р Р…Р В»Р В°Р в„–Р Р…Р В° --*/
+.online-green {
+    -fx-background-color: -fx-green;
+}
+.online-violet {
+    -fx-background-color: -fx-violet;
+}
+#online,
+#speedLoad {
+    -fx-background-radius: 5px;
+    -fx-text-fill: -fx-colors-base;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px;
+}
+/*-- Р С™Р Р…Р С•Р С—Р С”Р В° РЎРѓР С•РЎвЂ¦РЎР‚Р В°Р Р…Р С‘РЎвЂљРЎРЉ (Р Т‘Р В»РЎРЏ Р Р†РЎРѓР ВµРЎвЂ¦ РЎРѓРЎвЂ Р ВµР Р…) --*/
+#save {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-text-alignment: center;
+    -fx-text-fill: #09090b;
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.25), 10, 0, 0, 2);
+}
+#save:hover {
+    -fx-background-color: #f4f4f5;
+    -fx-text-fill: #000000;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.45), 18, 0, 0, 2);
+}
+#reset {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-align: center;
+    -fx-text-fill: -fx-colors-base;
+    -fx-background-color: -fx-red;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+}
+#reset:hover {
+    -fx-background-color: -fx-red-hover;
+}
+
+
+
+
+
+
+
+#nameServer {
+    -fx-opacity: 1.0;
+    visibility: visible;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-alignment: center;
+}
+
+#genreServer {
+    -fx-opacity: 0.0;
+    visibility: hidden;
+    -fx-font-size: 0px;
+    -fx-pref-height: 0px;
+}

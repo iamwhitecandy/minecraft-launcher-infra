@@ -1,0 +1,144 @@
+{
+  "projectName": "ServerCandy",
+  "mirrors": [
+    "https://mirror.gravitlauncher.com/5.7.x/"
+  ],
+  "env": "STD",
+  "auth": {
+    "std": {
+      "isDefault": true,
+      "core": {
+        "mySQLHolder": {
+          "address": "127.0.0.1",
+          "port": 3306,
+          "useSSL": false,
+          "verifyCertificates": false,
+          "username": "gravit",
+          "password": "CHANGE_ME_DB_PASSWORD",
+          "database": "gravit",
+          "timezone": "UTC",
+          "useHikari": true
+        },
+        "table": "users",
+        "uuidColumn": "uuid",
+        "usernameColumn": "username",
+        "accessTokenColumn": "accessToken",
+        "passwordColumn": "password",
+        "serverIDColumn": "serverID",
+        "hardwareIdColumn": "hwidId",
+        "tableHWID": "hwids",
+        "tableHWIDLog": "hwidLog",
+        "passwordVerifier": {
+          "cost": 10,
+          "type": "bcrypt"
+        },
+        "type": "mysql",
+        "permissionsTable": "user_permissions",
+        "permissionsUUIDColumn": "uuid",
+        "permissionsPermissionColumn": "permission"
+      },
+      "textureProvider": {
+        "skinURL": "https://site.your-domain.example.com/skins/%username%.png",
+        "cloakURL": "https://site.your-domain.example.com/cloaks/%username%.png",
+        "type": "request"
+      },
+      "displayName": "MySQL (BCrypt)",
+      "visible": true
+    }
+  },
+  "protectHandler": {
+    "type": "std"
+  },
+  "components": {
+    "authLimiter": {
+      "exclude": [],
+      "rateLimit": 3,
+      "rateLimitMillis": 8000,
+      "type": "authLimiter"
+    },
+    "proguard": {
+      "modeAfter": "MainBuild",
+      "dir": "proguard",
+      "jvmArgs": [
+        "-Xmx512M"
+      ],
+      "enabled": true,
+      "mappings": true,
+      "type": "proguard"
+    }
+  },
+  "profilesProvider": {
+    "profilesDir": "profiles",
+    "cacheFile": ".updates-cache",
+    "updatesDir": "updates",
+    "cacheUpdates": false,
+    "type": "local"
+  },
+  "updatesProvider": {
+    "updatesDir": "updates",
+    "binaryName": "ServerCandy",
+    "buildSecretsFile": "build-secrets.json",
+    "urls": {
+      "JAR": "https://auth.your-domain.example.com/ServerCandy.jar",
+      "EXE_WINDOWS_X86_64": "https://auth.your-domain.example.com/ServerCandy.exe"
+    },
+    "type": "local"
+  },
+  "netty": {
+    "fileServerEnabled": true,
+    "ipForwarding": false,
+    "disableWebApiInterface": false,
+    "showHiddenFiles": false,
+    "sendProfileUpdatesEvent": true,
+    "downloadURL": "https://auth.your-domain.example.com/%dirname%/",
+    "address": "wss://auth.your-domain.example.com/api",
+    "bindings": {},
+    "performance": {
+      "mode": "AUTO",
+      "bossThread": 2,
+      "workerThread": 8,
+      "schedulerThread": 2,
+      "maxWebSocketRequestBytes": 1048576,
+      "disableThreadSafeClientObject": false,
+      "executorType": "VIRTUAL_THREADS"
+    },
+    "security": {
+      "hardwareTokenExpire": 28800,
+      "publicKeyTokenExpire": 28800,
+      "launcherTokenExpire": 28800
+    },
+    "binds": [
+      {
+        "address": "0.0.0.0",
+        "port": 9274
+      }
+    ],
+    "logLevel": "INFO"
+  },
+  "launcher": {
+    "compress": true,
+    "stripLineNumbers": true,
+    "deleteTempFiles": true,
+    "certificatePinning": false,
+    "encryptRuntime": false,
+    "customJvmOptions": [
+      "-Dfile.encoding=UTF-8"
+    ],
+    "customJavaDownload": {},
+    "forceUseCustomJava": false,
+    "memoryLimit": 256,
+    "experimentalDevOnlyHttpApi": false
+  },
+  "sign": {
+    "enabled": false,
+    "keyStore": "path/to/keystore.jks",
+    "keyStoreType": "JKS",
+    "keyStorePass": "CHANGE_ME_KEYSTORE_PASSWORD",
+    "keyAlias": "my-cert-alias",
+    "keyPass": "CHANGE_ME_KEY_PASSWORD",
+    "metaInfKeyName": "SIGNUMO.RSA",
+    "metaInfSfName": "SIGNUMO.SF",
+    "signAlgo": "SHA256WITHRSA",
+    "checkCertificateExpired": true
+  }
+}

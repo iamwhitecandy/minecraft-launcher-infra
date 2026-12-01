@@ -1,0 +1,11 @@
+﻿{
+  "createAccountURL": "https://gravitlauncher.com/createAccount.php",
+  "forgotPassURL": "https://gravitlauncher.com/fogotPass.php",
+  "lazy": false,
+  "disableOfflineMode": true,
+  "disableDebugByDefault": true,
+  "disableDebugPermissions": false,
+  "autoAuth": false,
+  "locale": "RUSSIAN",
+  "downloadThreads": 4
+}
